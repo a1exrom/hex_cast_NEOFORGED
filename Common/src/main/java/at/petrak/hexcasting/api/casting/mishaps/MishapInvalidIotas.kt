@@ -3,6 +3,7 @@ package at.petrak.hexcasting.api.casting.mishaps
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
 import at.petrak.hexcasting.api.casting.iota.GarbageIota
 import at.petrak.hexcasting.api.casting.iota.Iota
+import at.petrak.hexcasting.api.casting.iota.PatternIota
 import at.petrak.hexcasting.api.casting.math.HexPattern
 import at.petrak.hexcasting.api.pigment.FrozenPigment
 import net.minecraft.network.chat.Component
@@ -32,6 +33,6 @@ class MishapInvalidOperatorArgs(
             1 -> perpetrators[0].display()
             else -> ComponentUtils.formatList(perpetrators.map { it.display() }, Component.literal(", "))
         }
-        return error("invalid_operator_args", operator, renderedArgs)
+        return error("invalid_operator_args", PatternIota.display(operator), renderedArgs)
     }
 }
